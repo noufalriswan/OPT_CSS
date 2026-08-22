@@ -37,9 +37,6 @@ body {
 
 }
 
-/* =========================
-   LOGIN PAGE
-========================= */
 
 .login-page {
   min-height: 100vh;
@@ -54,9 +51,6 @@ body {
   background: transparent;
 }
 
-/* =========================
-   LOGIN CARD
-========================= */
 
 .login-card {
   position: relative;
