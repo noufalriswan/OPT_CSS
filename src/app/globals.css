@@ -1,9 +1,5 @@
 @import "tailwindcss";
 
-/* =========================
-   GLOBAL
-========================= */
-
 * {
   box-sizing: border-box;
   margin: 0;
@@ -21,10 +17,6 @@ body {
   color: #ffffff;
 }
 
-/* =========================
-   WEB THREADS BACKGROUND
-========================= */
-
 .web-threads-container {
   position: absolute;
 
@@ -34,9 +26,7 @@ body {
   overflow: hidden;
 
   background-color: #120f17;
-
 }
-
 
 .login-page {
   min-height: 100vh;
@@ -51,7 +41,6 @@ body {
   background: transparent;
 }
 
-
 .login-card {
   position: relative;
   z-index: 3;
@@ -63,26 +52,12 @@ body {
 
   border-radius: 22px;
 
-  /*
-    Dark glass background
-    Matches #120F17
-  */
   background: rgba(18, 15, 23, 0.82);
 
-  /*
-    Subtle purple border
-  */
   border: 1px solid rgba(255, 159, 252, 0.2);
-
-  /*
-    Glass effect
-  */
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 
-  /*
-    Soft shadow + purple glow
-  */
   box-shadow:
     0 25px 70px rgba(0, 0, 0, 0.55),
     0 0 35px rgba(82, 39, 255, 0.12);
@@ -99,10 +74,6 @@ body {
     0 25px 70px rgba(0, 0, 0, 0.6),
     0 0 45px rgba(82, 39, 255, 0.16);
 }
-
-/* =========================
-   LOGO
-========================= */
 
 .logo {
   display: flex;
@@ -138,10 +109,6 @@ body {
   box-shadow: 0 0 25px rgba(82, 39, 255, 0.35);
 }
 
-/* =========================
-   HEADER
-========================= */
-
 .login-header {
   text-align: center;
 
@@ -168,17 +135,9 @@ body {
   color: #a9a3b2;
 }
 
-/* =========================
-   FORM
-========================= */
-
 form {
   width: 100%;
 }
-
-/* =========================
-   LABEL
-========================= */
 
 label {
   display: block;
@@ -191,10 +150,6 @@ label {
 
   color: #e7e2ed;
 }
-
-/* =========================
-   INPUT
-========================= */
 
 .input-wrapper {
   position: relative;
@@ -265,10 +220,6 @@ label {
     0 0 20px rgba(82, 39, 255, 0.08);
 }
 
-/* =========================
-   BUTTON
-========================= */
-
 .send-button {
   width: 100%;
 
@@ -321,9 +272,6 @@ label {
   transform: none;
 }
 
-/* =========================
-   SPINNER
-========================= */
 
 .spinner {
   width: 18px;
@@ -344,10 +292,6 @@ label {
     transform: rotate(360deg);
   }
 }
-
-/* =========================
-   SECURITY BOX
-========================= */
 
 .security-info {
   display: flex;
@@ -398,10 +342,6 @@ label {
   color: #928a9e;
 }
 
-/* =========================
-   FOOTER
-========================= */
-
 .footer-text {
   margin-top: 25px;
 
@@ -418,10 +358,6 @@ label {
   color: #9d96a9;
 }
 
-/* =========================
-   EMAIL TEXT
-========================= */
-
 .email-text {
   display: block;
 
@@ -433,10 +369,6 @@ label {
 
   word-break: break-all;
 }
-
-/* =========================
-   OTP INPUT
-========================= */
 
 .otp-input {
   width: 100%;
@@ -489,10 +421,6 @@ label {
   letter-spacing: 10px;
 }
 
-/* =========================
-   ERROR MESSAGE
-========================= */
-
 .error-message {
   background: rgba(220, 38, 38, 0.1);
 
@@ -509,9 +437,6 @@ label {
   margin-bottom: 15px;
 }
 
-/* =========================
-   SUCCESS MESSAGE
-========================= */
 
 .success-message {
   background: rgba(34, 197, 94, 0.1);
@@ -528,10 +453,6 @@ label {
 
   margin-bottom: 15px;
 }
-
-/* =========================
-   MOBILE
-========================= */
 
 @media (max-width: 600px) {
   .login-page {
