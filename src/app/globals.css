@@ -1,190 +1,347 @@
 @import "tailwindcss";
 
+/* =========================
+   GLOBAL
+========================= */
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+html,
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f4f7fb;
-  color: #111827;
+  min-height: 100%;
 }
 
-/* Page */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #120f17;
+  color: #ffffff;
+}
+
+/* =========================
+   WEB THREADS BACKGROUND
+========================= */
+
+.web-threads-container {
+  position: absolute;
+
+  width: 100%;
+  height: 100vh;
+
+  overflow: hidden;
+
+  background-color: #120f17;
+
+}
+
+/* =========================
+   LOGIN PAGE
+========================= */
 
 .login-page {
   min-height: 100vh;
+  width: 100%;
+
   display: flex;
   justify-content: center;
   align-items: center;
+
   padding: 20px;
-  background:
-    radial-gradient(
-      circle at top left,
-      #dbeafe,
-      transparent 35%
-    ),
-    radial-gradient(
-      circle at bottom right,
-      #e0e7ff,
-      transparent 35%
-    ),
-    #f8fafc;
+
+  background: transparent;
 }
 
-/* Card */
+/* =========================
+   LOGIN CARD
+========================= */
 
 .login-card {
+  position: relative;
+  z-index: 3;
+
   width: 100%;
   max-width: 430px;
-  background: white;
+
   padding: 42px 38px;
-  border-radius: 20px;
+
+  border-radius: 22px;
+
+  /*
+    Dark glass background
+    Matches #120F17
+  */
+  background: rgba(18, 15, 23, 0.82);
+
+  /*
+    Subtle purple border
+  */
+  border: 1px solid rgba(255, 159, 252, 0.2);
+
+  /*
+    Glass effect
+  */
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  /*
+    Soft shadow + purple glow
+  */
   box-shadow:
-    0 20px 60px rgba(15, 23, 42, 0.08),
-    0 4px 12px rgba(15, 23, 42, 0.04);
+    0 25px 70px rgba(0, 0, 0, 0.55),
+    0 0 35px rgba(82, 39, 255, 0.12);
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-/* Logo */
+.login-card:hover {
+  border-color: rgba(255, 159, 252, 0.3);
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.6),
+    0 0 45px rgba(82, 39, 255, 0.16);
+}
+
+/* =========================
+   LOGO
+========================= */
 
 .logo {
   display: flex;
   align-items: center;
-  gap: 10px;
   justify-content: center;
+
+  gap: 10px;
+
   margin-bottom: 35px;
+
   font-size: 20px;
   font-weight: 700;
-  color: #111827;
+
+  color: #ffffff;
 }
 
 .logo-icon {
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #2563eb;
-  color: white;
-  border-radius: 10px;
+
+  background: linear-gradient(135deg, #5227ff, #8b5cf6);
+
+  color: #ffffff;
+
+  border-radius: 11px;
+
   font-size: 20px;
+
+  box-shadow: 0 0 25px rgba(82, 39, 255, 0.35);
 }
 
-/* Header */
+/* =========================
+   HEADER
+========================= */
 
 .login-header {
   text-align: center;
+
   margin-bottom: 30px;
 }
 
 .login-header h1 {
   font-size: 30px;
+
   font-weight: 700;
+
   margin-bottom: 10px;
-  color: #111827;
+
+  color: #ffffff;
+
+  letter-spacing: -0.4px;
 }
 
 .login-header p {
   font-size: 14px;
+
   line-height: 1.6;
-  color: #6b7280;
+
+  color: #a9a3b2;
 }
 
-/* Form */
+/* =========================
+   FORM
+========================= */
 
 form {
   width: 100%;
 }
 
+/* =========================
+   LABEL
+========================= */
+
 label {
   display: block;
+
   margin-bottom: 8px;
+
   font-size: 14px;
+
   font-weight: 600;
-  color: #374151;
+
+  color: #e7e2ed;
 }
 
-/* Input */
+/* =========================
+   INPUT
+========================= */
 
 .input-wrapper {
   position: relative;
+
   width: 100%;
+
   margin-bottom: 18px;
 }
 
 .input-icon {
   position: absolute;
+
   left: 15px;
+
   top: 50%;
+
   transform: translateY(-50%);
-  color: #9ca3af;
+
+  color: #918a9d;
+
   font-size: 19px;
+
+  z-index: 2;
 }
 
 .input-wrapper input {
   width: 100%;
+
   height: 52px;
+
   padding: 0 16px 0 45px;
-  border: 1px solid #d1d5db;
+
+  border: 1px solid rgba(255, 255, 255, 0.16);
+
   border-radius: 10px;
+
   outline: none;
+
   font-size: 15px;
-  color: #111827;
-  background: white;
-  transition: 0.2s ease;
+
+  color: #ffffff;
+
+  background: rgba(255, 255, 255, 0.045);
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .input-wrapper input::placeholder {
-  color: #9ca3af;
+  color: #81798b;
+}
+
+.input-wrapper input:hover {
+  border-color: rgba(255, 159, 252, 0.3);
+
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .input-wrapper input:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  border-color: #9b7cff;
+
+  background: rgba(255, 255, 255, 0.065);
+
+  box-shadow:
+    0 0 0 3px rgba(82, 39, 255, 0.15),
+    0 0 20px rgba(82, 39, 255, 0.08);
 }
 
-/* Button */
+/* =========================
+   BUTTON
+========================= */
 
 .send-button {
   width: 100%;
+
   height: 52px;
+
   border: none;
+
   border-radius: 10px;
-  background: #2563eb;
-  color: white;
+
+  background: linear-gradient(135deg, #5227ff, #7c3aed);
+
+  color: #ffffff;
+
   font-size: 15px;
+
   font-weight: 600;
+
   cursor: pointer;
 
   display: flex;
+
   align-items: center;
+
   justify-content: center;
+
   gap: 9px;
 
   transition: 0.2s ease;
+
+  box-shadow: 0 10px 28px rgba(82, 39, 255, 0.25);
 }
 
 .send-button:hover {
-  background: #1d4ed8;
+  background: linear-gradient(135deg, #6338ff, #8b5cf6);
+
   transform: translateY(-1px);
+
+  box-shadow: 0 14px 35px rgba(82, 39, 255, 0.38);
+}
+
+.send-button:active {
+  transform: translateY(0);
 }
 
 .send-button:disabled {
   cursor: not-allowed;
-  opacity: 0.7;
+
+  opacity: 0.65;
+
   transform: none;
 }
 
-/* Spinner */
+/* =========================
+   SPINNER
+========================= */
 
 .spinner {
   width: 18px;
+
   height: 18px;
-  border: 2px solid rgba(255, 255, 255, 0.4);
-  border-top-color: white;
+
+  border: 2px solid rgba(255, 255, 255, 0.35);
+
+  border-top-color: #ffffff;
+
   border-radius: 50%;
+
   animation: spin 0.7s linear infinite;
 }
 
@@ -194,112 +351,228 @@ label {
   }
 }
 
-/* Security */
+/* =========================
+   SECURITY BOX
+========================= */
 
 .security-info {
   display: flex;
+
   align-items: flex-start;
+
   gap: 12px;
+
   margin-top: 25px;
+
   padding: 15px;
+
   border-radius: 10px;
-  background: #eff6ff;
-  color: #2563eb;
+
+  /*
+    Purple dark glass
+  */
+  background: rgba(82, 39, 255, 0.09);
+
+  border: 1px solid rgba(139, 92, 246, 0.15);
+
+  color: #a78bfa;
 }
 
 .security-info > svg {
   margin-top: 2px;
+
   flex-shrink: 0;
+
+  color: #a78bfa;
 }
 
 .security-info strong {
   display: block;
+
   font-size: 13px;
+
   margin-bottom: 3px;
+
+  color: #c4b5fd;
 }
 
 .security-info p {
   font-size: 12px;
+
   line-height: 1.5;
-  color: #64748b;
+
+  color: #928a9e;
 }
 
-/* Footer */
+/* =========================
+   FOOTER
+========================= */
 
 .footer-text {
   margin-top: 25px;
+
   text-align: center;
+
   font-size: 11px;
-  color: #9ca3af;
+
+  color: #716a7b;
+
   line-height: 1.5;
 }
 
-/* Mobile */
-
-@media (max-width: 500px) {
-  .login-page {
-    padding: 15px;
-  }
-
-  .login-card {
-    padding: 32px 24px;
-  }
-
-  .login-header h1 {
-    font-size: 26px;
-  }
+.footer-text:hover {
+  color: #9d96a9;
 }
+
+/* =========================
+   EMAIL TEXT
+========================= */
 
 .email-text {
   display: block;
+
   margin-top: 8px;
-  color: #2563eb;
+
+  color: #a78bfa;
+
   font-size: 14px;
+
   word-break: break-all;
 }
 
+/* =========================
+   OTP INPUT
+========================= */
+
 .otp-input {
   width: 100%;
+
   height: 65px;
-  border: 1px solid #d1d5db;
+
+  border: 1px solid rgba(255, 255, 255, 0.16);
+
   border-radius: 10px;
+
   outline: none;
+
   text-align: center;
+
   font-size: 28px;
+
   font-weight: 700;
+
   letter-spacing: 12px;
-  color: #111827;
-  background: white;
+
+  color: #ffffff;
+
+  background: rgba(255, 255, 255, 0.045);
+
   margin-bottom: 15px;
-  transition: 0.2s ease;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.otp-input:hover {
+  border-color: rgba(255, 159, 252, 0.3);
 }
 
 .otp-input:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  border-color: #9b7cff;
+
+  background: rgba(255, 255, 255, 0.065);
+
+  box-shadow:
+    0 0 0 3px rgba(82, 39, 255, 0.15),
+    0 0 20px rgba(82, 39, 255, 0.08);
 }
 
 .otp-input::placeholder {
-  color: #d1d5db;
+  color: #5f5869;
+
   letter-spacing: 10px;
 }
 
+/* =========================
+   ERROR MESSAGE
+========================= */
+
 .error-message {
-  background: #fef2f2;
-  color: #dc2626;
-  border: 1px solid #fecaca;
+  background: rgba(220, 38, 38, 0.1);
+
+  color: #fca5a5;
+
+  border: 1px solid rgba(248, 113, 113, 0.2);
+
   padding: 10px 12px;
+
   border-radius: 8px;
+
   font-size: 13px;
+
   margin-bottom: 15px;
 }
 
+/* =========================
+   SUCCESS MESSAGE
+========================= */
+
 .success-message {
-  background: #f0fdf4;
-  color: #16a34a;
-  border: 1px solid #bbf7d0;
+  background: rgba(34, 197, 94, 0.1);
+
+  color: #86efac;
+
+  border: 1px solid rgba(74, 222, 128, 0.2);
+
   padding: 10px 12px;
+
   border-radius: 8px;
+
   font-size: 13px;
+
   margin-bottom: 15px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+  .login-page {
+    padding: 16px;
+  }
+
+  .login-card {
+    max-width: 100%;
+
+    padding: 32px 24px;
+
+    border-radius: 20px;
+  }
+
+  .login-header h1 {
+    font-size: 28px;
+  }
+
+  .logo {
+    margin-bottom: 28px;
+  }
+
+  .input-wrapper input {
+    height: 50px;
+  }
+
+  .send-button {
+    height: 50px;
+  }
+
+  .otp-input {
+    height: 60px;
+
+    font-size: 25px;
+
+    letter-spacing: 9px;
+  }
 }
