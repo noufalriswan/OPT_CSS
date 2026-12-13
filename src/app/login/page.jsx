@@ -7,14 +7,14 @@ import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [link, setLink] = useState("");
+  const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleSendOTP = async (e) => {
     e.preventDefault();
 
-    if (!link) {
-      alert("Please enter a link");
+    if (!email) {
+      alert("Please enter your email");
       return;
     }
 
@@ -27,7 +27,7 @@ export default function LoginPage() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          link,
+          email,
         }),
       });
 
@@ -40,9 +40,9 @@ export default function LoginPage() {
 
       console.log("OTP generated successfully");
 
-      sessionStorage.setItem("otpLink", link);
+      sessionStorage.setItem("otpEmail", email);
 
-      router.push(`/verify?link=${encodeURIComponent(link)}`);
+      router.push(`/verify?email=${encodeURIComponent(email)}`);
 
     } catch (error) {
       console.error("OTP request failed:", error);
@@ -112,8 +112,8 @@ export default function LoginPage() {
                 id="email"
                 type="email"
                 placeholder="Enter your email"
-                value={link}
-                onChange={(e) => setLink(e.target.value)}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 required
               />
             </div>
