@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
-import clientPromise from "@/lib/mongodb";
+import { getDb } from "@/lib/db";
 import { cookies } from "next/headers";
 import { createToken } from "@/lib/auth";
 
@@ -30,14 +30,17 @@ export async function POST(request) {
             );
         }
 
-        const client = await clientPromise;
-        const db = client.db("otp_generator");
-        const otpCollection = db.collection("otps");
+        const normalizedEmail = email.toLowerCase();
+        const sql = await getDb();
 
         // Find latest OTP
-        const otpRecord = await otpCollection.findOne({
-            email: email.toLowerCase(),
-        });
+        const [otpRecord] = await sql`
+            SELECT id, otp_hash, expires_at, attempts, verified
+            FROM otps
+            WHERE email = ${normalizedEmail}
+            ORDER BY created_at DESC
+            LIMIT 1
+        `;
 
         if (!otpRecord) {
             return NextResponse.json(
@@ -61,35 +64,21 @@ export async function POST(request) {
         }
 
         // Check expiration
-        if (new Date() > new Date(otpRecord.expiresAt)) {
-            await otpCollection.deleteOne({
-                _id: otpRecord._id,
-            });
+        if (new Date() > new Date(otpRecord.expires_at)) {
+            await sql`DELETE FROM otps WHERE id = ${otpRecord.id}`;
 
-            const token = createToken(email.toLowerCase());
-
-            const cookieStore = await cookies();
-
-            cookieStore.set("auth_token", token, {
-                httpOnly: true,
-                secure: process.env.NODE_ENV === "production",
-                sameSite: "lax",
-                maxAge: 60 * 60,
-                path: "/",
-            });
-
-            return NextResponse.json({
-                success: true,
-                message: "OTP verified successfully",
-            });
-            
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: "OTP has expired. Please request a new OTP.",
+                },
+                { status: 400 }
+            );
         }
 
         // Maximum attempts
         if (otpRecord.attempts >= 5) {
-            await otpCollection.deleteOne({
-                _id: otpRecord._id,
-            });
+            await sql`DELETE FROM otps WHERE id = ${otpRecord.id}`;
 
             return NextResponse.json(
                 {
@@ -101,26 +90,16 @@ export async function POST(request) {
         }
 
         // Compare entered OTP with stored hash
-        const isValid = await bcrypt.compare(
-            otp,
-            otpRecord.otpHash
-        );
+        const isValid = await bcrypt.compare(otp, otpRecord.otp_hash);
 
         // Wrong OTP
         if (!isValid) {
-            await otpCollection.updateOne(
-                {
-                    _id: otpRecord._id,
-                },
-                {
-                    $inc: {
-                        attempts: 1,
-                    },
-                }
-            );
+            await sql`
+                UPDATE otps SET attempts = attempts + 1
+                WHERE id = ${otpRecord.id}
+            `;
 
-            const remainingAttempts =
-                4 - otpRecord.attempts;
+            const remainingAttempts = 4 - otpRecord.attempts;
 
             return NextResponse.json(
                 {
@@ -131,18 +110,34 @@ export async function POST(request) {
             );
         }
 
-        // OTP is correct
-        await otpCollection.updateOne(
-            {
-                _id: otpRecord._id,
-            },
-            {
-                $set: {
-                    verified: true,
-                    verifiedAt: new Date(),
+        // OTP is correct: mark it used (only if not already used concurrently)
+        const marked = await sql`
+            UPDATE otps
+            SET verified = TRUE, verified_at = NOW()
+            WHERE id = ${otpRecord.id} AND verified = FALSE
+            RETURNING id
+        `;
+
+        if (marked.length === 0) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: "This OTP has already been used.",
                 },
-            }
-        );
+                { status: 400 }
+            );
+        }
+
+        const token = createToken(normalizedEmail);
+        const cookieStore = await cookies();
+
+        cookieStore.set("auth_token", token, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            maxAge: 60 * 60,
+            path: "/",
+        });
 
         return NextResponse.json({
             success: true,

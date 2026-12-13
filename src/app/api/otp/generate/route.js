@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import crypto from "crypto";
 import bcrypt from "bcryptjs";
-import clientPromise from "@/lib/mongodb";
+import { getDb } from "@/lib/db";
 import { sendOTPEmail } from "@/lib/email";
 
 export async function POST(request) {
@@ -41,27 +41,18 @@ export async function POST(request) {
       Date.now() + 2 * 60 * 1000
     );
 
-    // Connect MongoDB
-    const client = await clientPromise;
+    // Connect Neon Postgres
+    const sql = await getDb();
+    const normalizedEmail = email.toLowerCase();
 
-    const db = client.db("otp_generator");
-
-    const otpCollection = db.collection("otps");
-
-    // Delete old OTP
-    await otpCollection.deleteMany({
-      email: email.toLowerCase(),
-    });
-
-    // Store OTP hash
-    await otpCollection.insertOne({
-      email: email.toLowerCase(),
-      otpHash,
-      expiresAt,
-      attempts: 0,
-      verified: false,
-      createdAt: new Date(),
-    });
+    // Replace any old OTP with the new hash
+    await sql.transaction([
+      sql`DELETE FROM otps WHERE email = ${normalizedEmail}`,
+      sql`
+        INSERT INTO otps (email, otp_hash, expires_at)
+        VALUES (${normalizedEmail}, ${otpHash}, ${expiresAt.toISOString()})
+      `,
+    ]);
 
     // Send OTP email
     const emailSent = await sendOTPEmail(
